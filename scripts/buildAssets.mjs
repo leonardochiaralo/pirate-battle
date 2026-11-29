@@ -7,7 +7,7 @@ const SRC = path.resolve('assets');
 const OUT = path.resolve('public/assets');
 const TILE = 128; // retina tile size in pixels; the atlas declares scale 2
 const COLUMNS = 16;
-const ROWS = 6;
+const GUTTER = 4;
 
 const webp = (from, to, options = { quality: 90, alphaQuality: 100 }) =>
   sharp(from).webp(options).toFile(to);
@@ -25,20 +25,50 @@ async function buildShips() {
   await writeAtlas('ships', frames, { w: 1024, h: 512 }, '1');
 }
 
+const tileNumber = (column, row) => row * COLUMNS + column + 1;
+
+function grid(firstColumn, columns, rows) {
+  return Array.from({ length: columns * rows }, (_, i) =>
+    tileNumber(firstColumn + (i % columns), Math.floor(i / columns)),
+  );
+}
+
+const WATER_TILE = 73;
+const USED_TILES = [
+  ...grid(0, 3, 3), // sand island
+  ...grid(5, 4, 4), // grass island
+  ...[0, 1, 2].flatMap((column) => [tileNumber(column, 3), tileNumber(column, 4)]), // rocks
+  ...[5, 6, 7].map((column) => tileNumber(column, 4)), // palms
+];
+
+const extractTile = (number) =>
+  sharp(`${SRC}/tilesheet/tiles_sheet_retina.png`).extract({
+    left: ((number - 1) % COLUMNS) * TILE,
+    top: Math.floor((number - 1) / COLUMNS) * TILE,
+    width: TILE,
+    height: TILE,
+  });
+
+/** Packs only the used tiles, extruding their edges so filtering never samples a neighbor. */
 async function buildTiles() {
+  const cell = TILE + GUTTER * 2;
+  const perRow = 8;
+  const size = { w: cell * perRow, h: cell * Math.ceil(USED_TILES.length / perRow) };
   const frames = {};
-  for (let index = 0; index < COLUMNS * ROWS; index += 1) {
-    frames[`tile_${index + 1}`] = {
-      frame: {
-        x: (index % COLUMNS) * TILE,
-        y: Math.floor(index / COLUMNS) * TILE,
-        w: TILE,
-        h: TILE,
-      },
-    };
-  }
-  await webp(`${SRC}/tilesheet/tiles_sheet_retina.png`, `${OUT}/tiles.webp`);
-  await writeAtlas('tiles', frames, { w: 2048, h: 768 }, '2');
+  const layers = await Promise.all(
+    USED_TILES.map(async (number, index) => {
+      const left = (index % perRow) * cell;
+      const top = Math.floor(index / perRow) * cell;
+      frames[`tile_${number}`] = { frame: { x: left + GUTTER, y: top + GUTTER, w: TILE, h: TILE } };
+      const edge = { top: GUTTER, bottom: GUTTER, left: GUTTER, right: GUTTER, extendWith: 'copy' };
+      return { input: await extractTile(number).extend(edge).png().toBuffer(), left, top };
+    }),
+  );
+  const canvas = { width: size.w, height: size.h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } };
+  await sharp({ create: canvas }).composite(layers).webp({ lossless: true }).toFile(`${OUT}/tiles.webp`);
+  await writeAtlas('tiles', frames, size, '2');
+  // Standalone and power of two, so the GPU repeats it without seams.
+  await extractTile(WATER_TILE).webp({ quality: 92 }).toFile(`${OUT}/water.webp`);
 }
 
 async function buildUiAtlas() {
