@@ -15,9 +15,12 @@
     "lint": "eslint .",
     "typecheck": "tsc -b",
     "test:unit": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --project=desktop --project=mobile --project=strict-mode",
     "assets:build": "node scripts/buildAssets.mjs",
-    "prepare": "husky || true"
+    "prepare": "husky || true",
+    "test:visual": "playwright test --project=visual-desktop --project=visual-mobile",
+    "test:visual:docker": "docker run --rm --ipc=host -u \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v1.61.0-noble npm run test:visual --",
+    "test": "npm run test:unit && npm run test:e2e && npm run test:visual:docker"
   },
   "msw": {
     "workerDirectory": [

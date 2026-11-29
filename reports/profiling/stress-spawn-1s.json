@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29T16:59:42.171Z",
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "memoryGB": 8,
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+    "browser": "Chromium 149.0.7827.55",
+    "gpu": "ANGLE (Microsoft Corporation, D3D12 (Intel(R) Iris(R) Xe Graphics), OpenGL 4.1)",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "devicePixelRatio": 1
+  },
+  "match": {
+    "sessionSeconds": 180,
+    "spawnSeconds": 1,
+    "score": "7",
+    "reason": "Ship destroyed",
+    "time": "00:18"
+  },
+  "frames": {
+    "frames": 1068,
+    "seconds": 18.0827,
+    "averageFps": 59.06197636414916,
+    "p95FrameMs": 16.8,
+    "maxFrameMs": 166.70000000000005,
+    "peakEntities": 28,
+    "averageEntities": 12.855805243445692
+  },
+  "memory": [
+    {
+      "cycle": 0,
+      "heapMB": 7.88,
+      "documents": 2,
+      "nodes": 210,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 1,
+      "heapMB": 8.27,
+      "documents": 2,
+      "nodes": 210,
+      "jsEventListeners": 217
+    },
+    {
+      "cycle": 2,
+      "heapMB": 8.58,
+      "documents": 2,
+      "nodes": 210,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 3,
+      "heapMB": 8.83,
+      "documents": 2,
+      "nodes": 210,
+      "jsEventListeners": 217
+    },
+    {
+      "cycle": 4,
+      "heapMB": 9.05,
+      "documents": 2,
+      "nodes": 210,
+      "jsEventListeners": 217
+    },
+    {
+      "cycle": 5,
+      "heapMB": 8.96,
+      "documents": 2,
+      "nodes": 210,
+      "jsEventListeners": 216
+    }
+  ]
+}
