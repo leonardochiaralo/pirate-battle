@@ -17,12 +17,14 @@ interface PageInfo {
 interface QueryViewProps<T extends PageInfo> {
   query: UseQueryResult<T>;
   emptyMessage: string;
+  /** The requested page, which may be ahead of the data while it loads. */
+  page: number;
   onPage: (page: number) => void;
   children: (data: T) => ReactNode;
 }
 
 /** Loading, empty, error, background refresh and pagination shared by both tabs. */
-function QueryView<T extends PageInfo>({ query, emptyMessage, onPage, children }: QueryViewProps<T>) {
+function QueryView<T extends PageInfo>({ query, emptyMessage, page, onPage, children }: QueryViewProps<T>) {
   const { data, error, isPending, isFetching, refetch } = query;
   if (isPending) return <p role="status" className="log-message">Loading...</p>;
   if (!data) {
@@ -33,6 +35,7 @@ function QueryView<T extends PageInfo>({ query, emptyMessage, onPage, children }
       </div>
     );
   }
+  const requested = Math.min(page, data.totalPages);
   return (
     <div aria-busy={isFetching}>
       {error && (
@@ -43,9 +46,9 @@ function QueryView<T extends PageInfo>({ query, emptyMessage, onPage, children }
       )}
       {data.items.length === 0 ? <p className="log-message">{emptyMessage}</p> : children(data)}
       <nav className="pagination" aria-label="Pages">
-        <IconButton icon="turn_left" label="Previous page" disabled={data.page <= 1} onClick={() => onPage(data.page - 1)} />
+        <IconButton icon="turn_left" label="Previous page" disabled={requested <= 1} onClick={() => onPage(requested - 1)} />
         <span aria-live="polite">Page {data.page} of {data.totalPages}</span>
-        <IconButton icon="turn_right" label="Next page" disabled={data.page >= data.totalPages} onClick={() => onPage(data.page + 1)} />
+        <IconButton icon="turn_right" label="Next page" disabled={requested >= data.totalPages} onClick={() => onPage(requested + 1)} />
       </nav>
       <p className="log-refresh" aria-hidden="true">{isFetching ? 'Updating...' : ''}</p>
     </div>
@@ -101,7 +104,7 @@ export function RankingTab() {
   return (
     <>
       <p className="log-caption">{options.sessionSeconds} second battles · {options.spawnSeconds} second spawn interval</p>
-      <QueryView query={query} emptyMessage="No captain has been ranked yet." onPage={setPage}>
+      <QueryView query={query} emptyMessage="No captain has been ranked yet." page={page} onPage={setPage}>
         {(data) => <RankingTable data={data} playerId={profile.playerId} />}
       </QueryView>
     </>
@@ -115,7 +118,7 @@ export function HistoryTab() {
   return (
     <>
       <p className="log-caption">Battles of {profile.name}</p>
-      <QueryView query={query} emptyMessage="You have not finished any battle yet." onPage={setPage}>
+      <QueryView query={query} emptyMessage="You have not finished any battle yet." page={page} onPage={setPage}>
         {(data) => <HistoryTable data={data} />}
       </QueryView>
     </>

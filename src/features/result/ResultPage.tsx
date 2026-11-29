@@ -27,11 +27,14 @@ function SubmissionStatus({ matchId }: { matchId: string }) {
       <p role="status" data-testid="submission-status">
         {text} {'message' in state ? state.message : ''}
       </p>
-      {canRetry && (
-        <Button variant="secondary" onClick={() => void submitPending(queryClient, matchId)}>
-          Try Again
-        </Button>
-      )}
+      {/* Keeps its space when hidden, so a double click never lands on the next button. */}
+      <Button
+        variant="secondary"
+        style={{ visibility: canRetry ? 'visible' : 'hidden' }}
+        onClick={() => void submitPending(queryClient, matchId)}
+      >
+        Try Again
+      </Button>
     </div>
   );
 }
