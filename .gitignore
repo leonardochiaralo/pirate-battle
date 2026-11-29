@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-*/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+.vercel/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+*.tsbuildinfo
