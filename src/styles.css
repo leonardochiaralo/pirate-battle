@@ -122,6 +122,8 @@ td:first-child { border-radius: 7px 0 0 7px; color: var(--gold); font-weight: 80
 @media (max-height: 480px) and (orientation: landscape) {
   .hud { height: 44px; padding-block: 2px; } .hud-health-frame { width: 180px; height: 34px; } .hud-counter { height: 36px; width: 112px; font-size: 1rem; }
   .hud .icon-button { width: 40px; height: 40px; } .hud-heart { width: 26px; height: 26px; }
+  .scene-panel { gap: 8px; padding-block: 0; } .scene-panel > .stack, .options-form .stack { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .result-score { font-size: 3rem; } .submission { gap: 0; } .submission .button { min-height: 46px; }
   .dialog[open] { gap: 4px; } .dialog .button { min-height: 50px; } .scene-logo { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
