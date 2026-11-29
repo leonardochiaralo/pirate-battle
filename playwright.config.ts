@@ -15,7 +15,7 @@ export default defineConfig({
   retries: 0,
   timeout: 45_000,
   expect: { timeout: 10_000, toHaveScreenshot: { maxDiffPixelRatio: 0.01 } },
-  snapshotPathTemplate: '{testDir}/visual/baselines/{projectName}/{arg}{ext}',
+  snapshotPathTemplate: 'tests/visual/baselines/{projectName}/{arg}{ext}',
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: `http://localhost:${PORT}`,
