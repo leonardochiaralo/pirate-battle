@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-29T16:58:07.688Z",
+  "environment": {
+    "cpu": "13th Gen Intel(R) Core(TM) i5-1335U",
+    "memoryGB": 8,
+    "os": "Linux 6.6.87.2-microsoft-standard-WSL2",
+    "browser": "Chromium 149.0.7827.55",
+    "gpu": "ANGLE (Microsoft Corporation, D3D12 (Intel(R) Iris(R) Xe Graphics), OpenGL 4.1)",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "devicePixelRatio": 1
+  },
+  "match": {
+    "sessionSeconds": 180,
+    "spawnSeconds": 3,
+    "score": "58",
+    "reason": "Time up",
+    "time": "03:00"
+  },
+  "frames": {
+    "frames": 10764,
+    "seconds": 180.07609999999997,
+    "averageFps": 59.774728573086605,
+    "p95FrameMs": 16.8,
+    "maxFrameMs": 316.60000000000014,
+    "peakEntities": 17,
+    "averageEntities": 7.4714790040876995
+  },
+  "memory": [
+    {
+      "cycle": 0,
+      "heapMB": 8.03,
+      "documents": 2,
+      "nodes": 212,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 1,
+      "heapMB": 8.42,
+      "documents": 2,
+      "nodes": 212,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 2,
+      "heapMB": 8.72,
+      "documents": 2,
+      "nodes": 212,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 3,
+      "heapMB": 8.85,
+      "documents": 2,
+      "nodes": 212,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 4,
+      "heapMB": 9.06,
+      "documents": 2,
+      "nodes": 212,
+      "jsEventListeners": 216
+    },
+    {
+      "cycle": 5,
+      "heapMB": 9.12,
+      "documents": 2,
+      "nodes": 212,
+      "jsEventListeners": 216
+    }
+  ]
+}
