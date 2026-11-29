@@ -4,6 +4,7 @@ A top-down 2D naval shooter built with React, TypeScript and PixiJS for the
 [Jungle Gaming game developer challenge](https://github.com/junglegaming/game-developer-challenge).
 Sail between islands, sink Chasers and Shooters, and score until the time runs out.
 
+- **Play online:** <https://pirate-battle-red.vercel.app>
 - **Estimated delivery:** 2 days
 - **Architecture and decisions:** [ARCHITECTURE.md](ARCHITECTURE.md)
 - **Assets and licenses:** [CREDITS.md](CREDITS.md)
@@ -33,7 +34,7 @@ Before the first E2E run, install the browser with `npx playwright install chrom
 (`--with-deps` on a bare machine). Reports go to `playwright-report/`; traces of failures go to
 `test-results/`. To update baselines, run
 `npm run test:visual:docker -- --update-snapshots`. To check a published version, run
-`E2E_BASE_URL=https://example.vercel.app npx playwright test --project=deployed`.
+`E2E_BASE_URL=https://pirate-battle-red.vercel.app npx playwright test --project=deployed`.
 
 ## Environment variables
 
