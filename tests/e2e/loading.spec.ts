@@ -40,7 +40,7 @@ test('shows loading progress and allows leaving while loading', async ({ page, c
 });
 
 test('the game works when the mock API cannot start', async ({ page, context }) => {
-  await context.route('**/mockServiceWorker.js', (route) => route.abort());
+  await context.route('**/mock*Worker.js', (route) => route.abort());
   await prepare(page, { frozen: true });
   await page.goto('/');
   await expect(page.getByRole('tabpanel').getByRole('alert')).toBeVisible({ timeout: 15_000 });

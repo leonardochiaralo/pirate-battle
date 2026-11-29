@@ -4,10 +4,10 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/((?!api/|app/|assets/|mockServiceWorker\\.js).*)", "destination": "/index.html" }
+    { "source": "/((?!api/|app/|assets/|mock[A-Za-z]+Worker\\.js).*)", "destination": "/index.html" }
   ],
   "headers": [
     { "source": "/app/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/mockServiceWorker.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    { "source": "/(mock[A-Za-z]+Worker\\.js)", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
   ]
 }
