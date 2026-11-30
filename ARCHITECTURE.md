@@ -142,5 +142,5 @@ while firing 38 to 92 s, and a perfect aim survived 180 s with 58 points.
   entirely visible.
 - With storage blocked, results and pending submissions last until the page closes.
 - Profiling used Chromium under WSL2 on an integrated GPU; see `reports/README.md`.
-- Touch was tested with Chromium emulation, not on a physical device.
+- Automated touch tests use Chromium emulation. A physical phone was only checked manually.
 - The balance was tuned with bots.
